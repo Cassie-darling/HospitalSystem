@@ -107,3 +107,9 @@ windeployqt --release --no-translations release\HospitalSystem.exe
 - 删除患者：弹出确认框，选择“否”不执行删除。
 - 删除被医生引用的科室：提示仍有医生，禁止删除。
 - 连续增删改查：每次操作后重新查询模型，界面与数据库保持一致。
+
+## 实验报告
+
+- [实验3 实验报告（docx）](docs/实验3-医院诊疗信息管理系统-实验报告-最终版.docx)
+- Navicat 数据库设计截图：[表结构](docs/screenshots/navicat_tables.png)、[Patient 表数据](docs/screenshots/navicat_patient_data.png)
+
