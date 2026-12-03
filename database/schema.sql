@@ -1,0 +1,44 @@
+-- 医院诊疗系统用户信息管理 数据库结构（SQLite）
+-- 可在 Navicat Premium Lite 中通过“运行 SQL 文件”执行
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS Department (
+    ID   TEXT PRIMARY KEY,
+    NAME TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS Doctor (
+    ID            TEXT PRIMARY KEY,
+    EMPLOYEE_NO   TEXT NOT NULL UNIQUE,
+    NAME          TEXT NOT NULL,
+    DEPARTMENT_ID TEXT,
+    FOREIGN KEY (DEPARTMENT_ID) REFERENCES Department (ID)
+);
+
+CREATE TABLE IF NOT EXISTS Patient (
+    ID               TEXT PRIMARY KEY,
+    ID_CARD          TEXT NOT NULL UNIQUE,
+    NAME             TEXT NOT NULL,
+    SEX              INTEGER NOT NULL DEFAULT 0,  -- 1:男 0:女
+    DOB              TEXT,
+    HEIGHT           REAL,
+    WEIGHT           REAL,
+    MOBILEPHONE      TEXT,
+    AGE              INTEGER,
+    CREATEDTIMESTAMP TEXT
+);
+
+CREATE TABLE IF NOT EXISTS "User" (
+    ID       TEXT PRIMARY KEY,
+    FULLNAME TEXT NOT NULL,
+    USERNAME TEXT NOT NULL UNIQUE,
+    PASSWORD TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS History (
+    ID        INTEGER PRIMARY KEY AUTOINCREMENT,
+    USER_ID   TEXT,
+    EVENT     TEXT NOT NULL,
+    TIMESTAMP TEXT NOT NULL,
+    FOREIGN KEY (USER_ID) REFERENCES "User" (ID)
+);
