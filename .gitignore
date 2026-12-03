@@ -1,0 +1,28 @@
+# 构建产物
+build/
+release/
+debug/
+*.o
+*.obj
+*.exe
+moc_*.cpp
+moc_*.h
+ui_*.h
+qrc_*.cpp
+Makefile
+Makefile.*
+*.pro.user
+*.pro.user.*
+
+# 运行期数据库与本地配置
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+*.log
+
+# 编辑器/系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
